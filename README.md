@@ -668,7 +668,7 @@ with, endorsed by, or sponsored by Medusa.
 
 ## Star History
 
-<a href="https://github.com/opencue/medusa-customer-analytics/stargazers">
+<a href="https://www.star-history.com/?repos=opencue%2Fmedusa-customer-analytics&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/medusa-customer-analytics&amp;type=Date&amp;theme=dark">
     <img alt="GitHub Star History for opencue/medusa-customer-analytics" src="https://api.star-history.com/svg?repos=opencue/medusa-customer-analytics&amp;type=Date">

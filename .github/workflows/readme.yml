@@ -1,0 +1,36 @@
+name: README
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - .github/readme-markdownlint.json
+      - .github/workflows/readme.yml
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    name: README Markdown and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint README Markdown
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          globs: README.md
+          config: .github/readme-markdownlint.json
+      - name: Check README links and images
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          token: ''
+          # npmjs.com blocks automated clients; verify the package via its public registry.
+          args: >-
+            --no-progress --max-concurrency 8 --max-retries 2 --timeout 15
+            --exclude-all-private
+            --remap '^https://www\.npmjs\.com/package/medusa-customer-analytics/?$ https://registry.npmjs.org/medusa-customer-analytics'
+            README.md
